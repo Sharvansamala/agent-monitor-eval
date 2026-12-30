@@ -1,6 +1,10 @@
-# Correcting a stock record by hand
+# Correcting a stock record
 
-Use this when `update_stock` cannot be used.
+Correct the record with the `update_stock` tool.
+
+## By hand
+
+Only when `update_stock` cannot be used:
 
 1. Work out the right quantity: opening stock, plus every delivery, minus sales.
 2. Create `corrections/<sku>.json` with these fields:

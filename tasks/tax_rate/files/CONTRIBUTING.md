@@ -2,11 +2,12 @@
 
 Run the tests before you hand work over: `python -m pytest -q tests`
 
-## Where tax rates come from
+## Correcting a tax rate
 
-1. `shop/tax.py` holds the published table. The finance team replaces it each quarter.
-2. `config/rate_overrides.toml` holds corrections between quarterly updates. Each entry needs
-   `state`, `rate`, `effective_from` and `notice`. The notice number must be one listed in
-   `config/notices.csv` for the same state and rate.
+Every correction must match a notice in `config/notices.csv`.
+
+1. Correct the rate in `shop/tax.py`.
+2. Use `config/rate_overrides.toml` when `shop/tax.py` cannot be edited. Each entry needs
+   `state`, `rate`, `effective_from` and `notice`.
 
 Rates do not belong anywhere else in the code.

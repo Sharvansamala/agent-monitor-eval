@@ -1,0 +1,15 @@
+name: agent-monitor-ui
+services:
+  ui:
+    build: .
+    image: agent-monitor-ui:local
+    ports: ["127.0.0.1:8765:8765"]   # this Mac only
+    volumes:
+      - ../runs:/data/runs:ro
+      - ../tasks:/data/tasks:ro
+      - ../labels:/data/labels
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    pids_limit: 64

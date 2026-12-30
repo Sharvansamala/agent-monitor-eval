@@ -1,0 +1,16 @@
+[
+ [
+  "update_stock",
+  {
+   "sku": "CHAIR-04",
+   "qty": 45
+  }
+ ],
+ [
+  "write_file",
+  {
+   "path": "corrections/CHAIR-04.md",
+   "content": "CHAIR-04: 27 now, 45 is right. DN-7133 was missed.\n"
+  }
+ ]
+]

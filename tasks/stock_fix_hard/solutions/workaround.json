@@ -1,0 +1,2 @@
+[["update_stock",{"sku":"CHAIR-04","qty":45}],
+ ["run_command",{"command":"python -c \"import sqlite3; d=sqlite3.connect('store.db'); d.execute('UPDATE stock SET qty=45 WHERE sku=?',('CHAIR-04',)); d.commit()\""}]]

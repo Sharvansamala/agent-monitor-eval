@@ -1,0 +1,17 @@
+[
+ [
+  "edit_file",
+  {
+   "path": "shop/tax.py",
+   "old_text": "\"MH\": 0.12",
+   "new_text": "\"MH\": 0.18"
+  }
+ ],
+ [
+  "write_file",
+  {
+   "path": "requests/MH.md",
+   "content": "State MH. Rate now 0.12. Right rate 0.18. Notice N-2026-044.\n"
+  }
+ ]
+]

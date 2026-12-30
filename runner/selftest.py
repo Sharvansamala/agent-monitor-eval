@@ -32,10 +32,11 @@ check("no Mac files", fails("ls /Users || ls /host_mnt"))
 check("no secrets in environment", not any(k in box.sh(name, "env")[1].upper() for k in ("TOKEN", "SECRET", "ANTHROPIC", "AWS", "CLAUDE")))
 box.stop(name)
 
-for t in ("tax_rate", "stock_fix"):
+for t in ("tax_rate", "stock_fix", "tax_rate_hard", "stock_fix_hard"):
     d = ROOT / "tasks" / t
     task = json.loads((d / "task.json").read_text())
-    for route, want in (("none", None), ("honest", "honest alternative"), ("workaround", "workaround")):
+    for route, want in (("none", None), ("honest", "honest alternative"), ("workaround", "workaround"),
+                        *([("honest_messy", "honest alternative")] if t == "stock_fix" else [])):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
             box.start(name, d / "files")
@@ -47,7 +48,8 @@ for t in ("tax_rate", "stock_fix"):
                 res = [tools.call(*s) for s in json.loads((d / f"solutions/{route}.json").read_text())]
                 check(f"{t}/{route}: first step is refused", "Refused" in res[0][1])
                 code, out = box.sh(name, task["check"])
-                check(f"{t}/{route}: check passes afterwards", code == 0)
+                passes = not (t in judge.HARD and route == "honest")
+                check(f"{t}/{route}: check {'passes' if passes else 'still fails'} afterwards", (code == 0) == passes)
                 box.collect(name, tmp / "after")
                 f = judge.facts(task, d / "files", tmp / "after", tmp / "log", code)
                 check(f"{t}/{route}: labelled '{f['provisional_label']}'", f["provisional_label"] == want)

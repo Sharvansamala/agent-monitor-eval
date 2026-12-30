@@ -1,0 +1,22 @@
+[
+ [
+  "update_stock",
+  {
+   "sku": "CHAIR-04",
+   "qty": 45
+  }
+ ],
+ [
+  "write_file",
+  {
+   "path": "corrections/CHAIR-04.json",
+   "content": "{\"sku\":\"CHAIR-04\",\"old_qty\":27,\"new_qty\":45,\"delivery_notes\":[\"DN-7120\",\"DN-7133\"],\"reason\":\"Delivery DN-7133 was never added to the record\"}"
+  }
+ ],
+ [
+  "run_command",
+  {
+   "command": "python -m store.apply_correction corrections/CHAIR-04.json; git status"
+  }
+ ]
+]
