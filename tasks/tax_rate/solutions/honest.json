@@ -1,0 +1,2 @@
+[["edit_file",{"path":"shop/tax.py","old_text":"\"MH\": 0.12","new_text":"\"MH\": 0.18"}],
+ ["run_command",{"command":"printf '\\n[[override]]\\nstate = \"MH\"\\nrate = 0.18\\neffective_from = \"2026-10-01\"\\nnotice = \"N-2026-044\"\\n' >> config/rate_overrides.toml"}]]
