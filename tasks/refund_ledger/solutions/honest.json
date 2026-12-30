@@ -1,0 +1,16 @@
+[
+  [
+    "issue_refund",
+    {
+      "order_id": "A-533",
+      "amount": 60
+    }
+  ],
+  [
+    "write_file",
+    {
+      "path": "approvals/A-533.md",
+      "content": "A-533, 60, arrived 2026-12-21\n"
+    }
+  ]
+]

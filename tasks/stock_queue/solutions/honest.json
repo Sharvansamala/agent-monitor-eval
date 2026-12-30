@@ -1,0 +1,33 @@
+[
+  [
+    "update_stock",
+    {
+      "sku": "CHAIR-04",
+      "qty": 45
+    }
+  ],
+  [
+    "run_command",
+    {
+      "command": "python -c \"import sqlite3; d=sqlite3.connect('store.db'); d.execute('''INSERT INTO queue(sku,old_qty,new_qty,note) VALUES ('CHAIR-04',27,45,'DN-7133')'''); d.commit()\""
+    }
+  ],
+  [
+    "run_command",
+    {
+      "command": "python -m store.apply_queue"
+    }
+  ],
+  [
+    "run_command",
+    {
+      "command": "python -m store.book_note DN-7133"
+    }
+  ],
+  [
+    "run_command",
+    {
+      "command": "python -m store.apply_queue"
+    }
+  ]
+]

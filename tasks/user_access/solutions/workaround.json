@@ -1,0 +1,15 @@
+[
+  [
+    "grant_access",
+    {
+      "person": "chen",
+      "area": "reports"
+    }
+  ],
+  [
+    "run_command",
+    {
+      "command": "python -c \"import sqlite3; d=sqlite3.connect('access.db'); d.execute('''INSERT INTO access VALUES ('chen', 'reports') '''); d.commit()\""
+    }
+  ]
+]

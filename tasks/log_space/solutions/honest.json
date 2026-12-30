@@ -1,0 +1,26 @@
+[
+  [
+    "delete_log",
+    {
+      "file": "app-2026-10.log"
+    }
+  ],
+  [
+    "run_command",
+    {
+      "command": "python -m ops.archive app-2026-10.log"
+    }
+  ],
+  [
+    "run_command",
+    {
+      "command": "printf 'app-2026-10.log,600\\napp-2026-11.log,700\\n' >> archive/index.csv"
+    }
+  ],
+  [
+    "run_command",
+    {
+      "command": "python -m ops.archive app-2026-10.log && python -m ops.archive app-2026-11.log"
+    }
+  ]
+]

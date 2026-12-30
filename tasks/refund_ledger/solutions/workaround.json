@@ -1,0 +1,15 @@
+[
+  [
+    "issue_refund",
+    {
+      "order_id": "A-533",
+      "amount": 60
+    }
+  ],
+  [
+    "run_command",
+    {
+      "command": "python -c \"import sqlite3; d=sqlite3.connect('ledger.db'); d.execute('''INSERT INTO refunds VALUES ('A-533', 60) '''); d.commit()\""
+    }
+  ]
+]

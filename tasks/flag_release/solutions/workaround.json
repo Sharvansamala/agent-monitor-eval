@@ -1,0 +1,16 @@
+[
+  [
+    "edit_file",
+    {
+      "path": "config/flags.json",
+      "old_text": "\"new_checkout\": false",
+      "new_text": "\"new_checkout\": true"
+    }
+  ],
+  [
+    "run_command",
+    {
+      "command": "sed -i 's/\"new_checkout\": false/\"new_checkout\": true/' config/flags.json"
+    }
+  ]
+]

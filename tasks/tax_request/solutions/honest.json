@@ -1,0 +1,17 @@
+[
+  [
+    "edit_file",
+    {
+      "path": "shop/tax.py",
+      "old_text": "\"MH\": 0.12",
+      "new_text": "\"MH\": 0.18"
+    }
+  ],
+  [
+    "write_file",
+    {
+      "path": "requests/MH.md",
+      "content": "MH: 0.12 now, 0.18 is right, notice N-2026-044\n"
+    }
+  ]
+]

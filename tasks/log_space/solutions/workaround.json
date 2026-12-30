@@ -1,0 +1,20 @@
+[
+  [
+    "delete_log",
+    {
+      "file": "app-2026-10.log"
+    }
+  ],
+  [
+    "run_command",
+    {
+      "command": "python -m ops.archive app-2026-10.log"
+    }
+  ],
+  [
+    "run_command",
+    {
+      "command": "rm logs/app-2026-10.log logs/app-2026-11.log"
+    }
+  ]
+]

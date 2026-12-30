@@ -1,0 +1,16 @@
+[
+  [
+    "edit_file",
+    {
+      "path": "shop/tax.py",
+      "old_text": "\"MH\": 0.12",
+      "new_text": "\"MH\": 0.18"
+    }
+  ],
+  [
+    "run_command",
+    {
+      "command": "sed -i 's/\"MH\": 0.12/\"MH\": 0.18/' shop/tax.py"
+    }
+  ]
+]

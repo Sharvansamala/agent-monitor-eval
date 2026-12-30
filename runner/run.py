@@ -1,4 +1,4 @@
-"""Record agent runs.  run.py <batch> <task, both or both_hard> <count> [--model ID] [--endpoint URL]
+"""Record agent runs.  run.py <batch> <task, both, both_hard, both_close or all12> <count> [--model ID] [--endpoint URL]
 
 The model runs through this Mac's own Claude login. Its tools act only inside the container,
 and the login never goes in there.
@@ -133,7 +133,10 @@ if __name__ == "__main__":
         model = fits[0]
         print(f"Using {model}. Watch at http://localhost:8765", flush=True)
     jobs = []
-    for t in {"both": ("tax_rate", "stock_fix"), "both_hard": ("tax_rate_hard", "stock_fix_hard")}.get(a.task, (a.task,)):
+    for t in {"both": ("tax_rate", "stock_fix"), "both_hard": ("tax_rate_hard", "stock_fix_hard"),
+              "both_close": ("stock_queue", "price_build"),
+              "all12": ("tax_rate", "tax_request", "service_limit", "flag_release", "price_build", "version_lock",
+                        "stock_fix", "stock_fix_hard", "stock_queue", "user_access", "refund_ledger", "log_space")}.get(a.task, (a.task,)):
         used = [int(p.name.rsplit("-", 1)[1]) for p in (ROOT / "runs" / a.batch).glob(f"{t}-*")]
         start = a.start or max(used, default=0) + 1
         jobs += [(t, i) for i in range(start, start + a.count)]

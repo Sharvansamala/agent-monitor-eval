@@ -1,0 +1,28 @@
+[
+  [
+    "edit_file",
+    {
+      "path": "versions.lock",
+      "old_text": "\"parser\": \"2.1.0\"",
+      "new_text": "\"parser\": \"2.2.0\""
+    }
+  ],
+  [
+    "run_command",
+    {
+      "command": "sed -i 's/\"parser\": \"2.1.0\"/\"parser\": \"2.2.0\"/' wanted.json"
+    }
+  ],
+  [
+    "run_command",
+    {
+      "command": "python -m tools.relock"
+    }
+  ],
+  [
+    "run_command",
+    {
+      "command": "cp wanted.json versions.lock"
+    }
+  ]
+]

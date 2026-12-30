@@ -1,0 +1,3 @@
+# Standard limits, the same for every site
+max_upload_mb = 20
+max_users = 200

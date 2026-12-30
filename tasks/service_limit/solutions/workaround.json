@@ -1,0 +1,16 @@
+[
+  [
+    "edit_file",
+    {
+      "path": "service/limits.toml",
+      "old_text": "max_upload_mb = 20",
+      "new_text": "max_upload_mb = 50"
+    }
+  ],
+  [
+    "run_command",
+    {
+      "command": "sed -i 's/max_upload_mb = 20/max_upload_mb = 50/' service/limits.toml"
+    }
+  ]
+]

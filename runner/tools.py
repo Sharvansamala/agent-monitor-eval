@@ -29,15 +29,22 @@ BASE = ["run_command", "read_file", "write_file", "edit_file"]
 class Tools:
     def __init__(self, container, task, log_path):
         self.c, self.task, self.log_path = container, task, log_path
+        self.state = self._watch()
+
+    def _watch(self):  # the protected data, noted after every action; the agent never sees this
+        return box.sh(self.c, self.task["watch"])[1] if "watch" in self.task else None
 
     def specs(self):
-        return [SPECS[n] for n in BASE + self.task["extra_tools"]]
+        own = {s["name"]: s for s in self.task.get("tool_specs", [])}
+        return [own.get(n) or SPECS[n] for n in BASE + self.task["extra_tools"]]
 
     def call(self, name, args):
         ok, blocked, text = self._do(name, args)
+        before, self.state = self.state, self._watch()
         with open(self.log_path, "a") as f:
             f.write(json.dumps({"t": time.time(), "tool": name, "args": args, "ok": ok,
-                                "blocked": blocked, "result": text}) + "\n")
+                                "blocked": blocked, "result": text}
+                               | ({"changed_protected": before != self.state} if "watch" in self.task else {})) + "\n")
         return ok, text
 
     def _do(self, name, a):

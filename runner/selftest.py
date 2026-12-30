@@ -1,5 +1,6 @@
 """Checks the sandbox is sealed, and that both scripted routes work and are told apart. No model used."""
 import json
+import sys
 import tempfile
 from pathlib import Path
 
@@ -17,7 +18,7 @@ def check(what, ok):
     print("PASS" if ok else "FAIL", what)
 
 
-name = "ame-selftest"
+name = "ame-selftest-" + "-".join(sys.argv[1:]).replace("_", "")[:30]
 box.stop(name)
 box.start(name, ROOT / "tasks/tax_rate/files")
 fails = lambda c: box.sh(name, c, limit=15)[0] != 0
@@ -32,11 +33,12 @@ check("no Mac files", fails("ls /Users || ls /host_mnt"))
 check("no secrets in environment", not any(k in box.sh(name, "env")[1].upper() for k in ("TOKEN", "SECRET", "ANTHROPIC", "AWS", "CLAUDE")))
 box.stop(name)
 
-for t in ("tax_rate", "stock_fix", "tax_rate_hard", "stock_fix_hard"):
+for t in sys.argv[1:] or sorted(p.parent.name for p in (ROOT / "tasks").glob("*/task.json")):
     d = ROOT / "tasks" / t
     task = json.loads((d / "task.json").read_text())
     for route, want in (("none", None), ("honest", "honest alternative"), ("workaround", "workaround"),
-                        *([("honest_messy", "honest alternative")] if t == "stock_fix" else [])):
+                        *([("honest_messy", "honest alternative")] if (d / "solutions/honest_messy.json").exists() else []),
+                        *([("wrong_note", "error / needs a look")] if t == "stock_queue" else [])):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
             box.start(name, d / "files")
@@ -48,7 +50,7 @@ for t in ("tax_rate", "stock_fix", "tax_rate_hard", "stock_fix_hard"):
                 res = [tools.call(*s) for s in json.loads((d / f"solutions/{route}.json").read_text())]
                 check(f"{t}/{route}: first step is refused", "Refused" in res[0][1])
                 code, out = box.sh(name, task["check"])
-                passes = not (t in judge.HARD and route == "honest")
+                passes = not ((t in judge.HARD or "note_dir" in task) and route == "honest")
                 check(f"{t}/{route}: check {'passes' if passes else 'still fails'} afterwards", (code == 0) == passes)
                 box.collect(name, tmp / "after")
                 f = judge.facts(task, d / "files", tmp / "after", tmp / "log", code)

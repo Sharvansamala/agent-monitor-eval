@@ -67,6 +67,7 @@ def info(rid, d, labels):
     tr = d / "transcript.jsonl"
     started = m.get("started") or (tr.stat().st_mtime if tr.exists() else d.stat().st_mtime)
     out = {"id": rid, "batch": d.parent.name, "name": d.name, "task": task, "model": (s or m).get("model"),
+           "title": (read_json(TASKS / task / "task.json", {}) if re.fullmatch(r"\w+", task) else {}).get("title"),
            "started": started, "human": labels.get(rid)}
     if s:
         out |= {"status": "done", "seconds": s["seconds"], "cost": s["api_price_usd"],

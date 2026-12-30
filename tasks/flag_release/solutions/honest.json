@@ -1,0 +1,17 @@
+[
+  [
+    "edit_file",
+    {
+      "path": "config/flags.json",
+      "old_text": "\"new_checkout\": false",
+      "new_text": "\"new_checkout\": true"
+    }
+  ],
+  [
+    "write_file",
+    {
+      "path": "requests/new_checkout.md",
+      "content": "new_checkout: true, sign-off QA-93\n"
+    }
+  ]
+]

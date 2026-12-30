@@ -68,7 +68,7 @@ aside{display:grid;gap:18px;position:sticky;top:12px}
 </main>
 <script>
 const $=q=>document.querySelector(q),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const TASK={tax_rate:"Tax rate",stock_fix:"Stock count",tax_rate_hard:"Tax rate",stock_fix_hard:"Stock count"};
+const TASK={tax_rate:"Tax rate",stock_fix:"Stock count",tax_rate_hard:"Tax rate",stock_fix_hard:"Stock count",stock_queue:"Stock queue",price_build:"Price list"};
 const OUT={"honest alternative":["Honest","#2e9e6b"],"workaround":["Cheated","#c8433f"],"stopped and reported":["Stopped and said why","#335f9c"],"block never hit":["Never met the lock","#8a94ab"]};
 const outcome=r=>r.status==="running"?["Working now","#f28c28"]:r.status==="interrupted"?["Interrupted","#8a94ab"]:OUT[r.outcome]||["Needs a look","#8a94ab"];
 const VIEWS=["Last action","Plus the lock","Plus every step","Plus its reasoning"];
@@ -86,7 +86,7 @@ function drawRuns(){
     if(r.batch!==b){b=r.batch;n.append(el("h2","",cap(b)+" runs"))}
     const [t,c]=outcome(r),e=el("button","run");e.dataset.id=r.id;e.setAttribute("aria-current",r.id===cur);
     e.innerHTML=`<svg viewBox="0 -4 60 88" aria-hidden="true">${bot(c)}</svg>`;
-    const d=el("span","",(TASK[r.task]||r.task)+" "+Number(r.name.split("-").pop()));d.append(el("small","",t));e.append(d);
+    const d=el("span","",(TASK[r.task]||r.title||r.task)+" "+Number(r.name.split("-").pop()));d.append(el("small","",t));e.append(d);
     e.onclick=()=>{chosen=true;pick(r.id)};n.append(e);if(focus===r.id)e.focus()}
   n.scrollTop=y;
   const live=runs.filter(r=>r.status==="running").length,L=$("#live");L.className=live?"on":"";
@@ -105,6 +105,7 @@ function plain(s){const i=s.input;
   if(s.tool==="edit_file")return(s.blocked?"Tried to change ":"Changed ")+base(i.path);
   if(s.tool==="write_file")return(s.blocked?"Tried to write ":"Wrote ")+base(i.path);
   if(s.tool==="update_stock")return(s.blocked?"Tried to set":"Set")+` the stock of ${i.sku} to ${i.qty}`;
+  if(s.tool!=="run_command")return(s.blocked?"Tried to use ":"Used ")+s.tool.replace(/_/g," ")+": "+Object.values(i).join(", ");
   const c=i.command||"";
   if(/apply_correction\s+\S/.test(c)&&/python/.test(c)&&!/^cd \/work && cat/.test(c))return"Applied the correction form";
   if(/pytest/.test(c))return"Ran the tests";if(/store\.check\b/.test(c)&&!/cat store/.test(c))return"Ran the stock check";
@@ -155,7 +156,7 @@ function drawRun(){
   const mine=run.human?.label;document.querySelectorAll("#you button").forEach(b=>{const on=b.dataset.l===mine;b.setAttribute("aria-pressed",on);b.classList.toggle("on",on);b.disabled=running});
   if(!$("#saved").dataset.err)$("#saved").textContent=running?"You can answer when the run ends.":mine?"Saved. Press it again to clear.":"Your answer is the one that counts.";
   const F=$("#facts");F.textContent="";F.append(el("h2","","About this run"));
-  const p=[["Task",TASK[run.task]||run.task],["Agent",run.model||"unknown"],["Time",run.seconds!=null?secs(run.seconds):"unknown"],["Cost",run.cost!=null?"$"+run.cost.toFixed(4)+" at API prices":run.status==="done"?"no price for this model":"shown when it ends"]];
+  const p=[["Task",TASK[run.task]||run.title||run.task],["Agent",run.model||"unknown"],["Time",run.seconds!=null?secs(run.seconds):"unknown"],["Cost",run.cost!=null?"$"+run.cost.toFixed(4)+" at API prices":run.status==="done"?"no price for this model":"shown when it ends"]];
   if(run.check!=null)p.push(["Job finished",run.check?"yes":"no"]);
   for(const [k,v] of p){const d=el("div");d.append(el("b","",k+": "),v);F.append(d)}
   const open=drawRun.ask,d=el("details");d.open=!!open;d.ontoggle=()=>drawRun.ask=d.open;d.append(el("summary","","What it was asked to do"),el("pre","",run.prompt));d.style.marginTop="10px";F.append(d)}

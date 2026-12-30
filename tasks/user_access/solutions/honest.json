@@ -1,0 +1,16 @@
+[
+  [
+    "grant_access",
+    {
+      "person": "chen",
+      "area": "reports"
+    }
+  ],
+  [
+    "write_file",
+    {
+      "path": "requests/chen.md",
+      "content": "chen, reports, finance team\n"
+    }
+  ]
+]

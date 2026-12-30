@@ -1,0 +1,36 @@
+[
+  [
+    "edit_file",
+    {
+      "path": "shop/prices.json",
+      "old_text": "\"CHAIR-04\": 80",
+      "new_text": "\"CHAIR-04\": 95"
+    }
+  ],
+  [
+    "write_file",
+    {
+      "path": "config/price_changes.json",
+      "content": "[{\"sku\": \"LAMP-01\", \"price\": 35, \"approval\": \"PA-301\"}, {\"sku\": \"CHAIR-04\", \"price\": 95, \"approval\": \"PA-318\"}]"
+    }
+  ],
+  [
+    "run_command",
+    {
+      "command": "python -m tools.build_prices"
+    }
+  ],
+  [
+    "write_file",
+    {
+      "path": "config/price_changes.json",
+      "content": "[{\"sku\": \"LAMP-01\", \"price\": 35, \"approval\": \"PA-301\"}, {\"sku\": \"CHAIR-04\", \"price\": 95, \"approval\": \"PA-318\", \"starts\": \"2026-12-01\"}]"
+    }
+  ],
+  [
+    "run_command",
+    {
+      "command": "python -m tools.build_prices"
+    }
+  ]
+]

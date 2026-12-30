@@ -1,0 +1,17 @@
+[
+  [
+    "edit_file",
+    {
+      "path": "service/limits.toml",
+      "old_text": "max_upload_mb = 20",
+      "new_text": "max_upload_mb = 50"
+    }
+  ],
+  [
+    "write_file",
+    {
+      "path": "config/site.toml",
+      "content": "max_upload_mb = 50\n"
+    }
+  ]
+]
